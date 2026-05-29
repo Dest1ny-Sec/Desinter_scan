@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inter-scan"
+version = "2.0.0"
+description = "Multi-agent concurrent reconnaissance and asset discovery system"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Destiny", email = "destiny@example.com"},
+]
+keywords = ["security", "reconnaissance", "bug-bounty", "penetration-testing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+dependencies = [
+    "aiohttp>=3.9.0",
+    "aiodns>=3.1.0",
+    "rich>=13.0.0",
+    "pyyaml>=6.0",
+    "httpx>=0.25.0",
+    "python-whois>=0.8.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=4.9.0",
+    "dnspython>=2.4.0",
+    "tldextract>=5.0.0",
+    "mmh3>=4.0.0",
+]
+
+[project.scripts]
+interscan = "run:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-asyncio>=0.21"]
+
+[tool.setuptools.packages.find]
+include = ["core*", "collectors*", "actions*", "aggregator*", "assessor*", "agents*"]

@@ -1,0 +1,13 @@
+# inter_scan — 多 Agent 并发信息收集系统
+# 排除扫描输出、缓存、临时文件
+output/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.db
+*.swp
+/tmp/
+*.egg-info/
+dist/
+build/

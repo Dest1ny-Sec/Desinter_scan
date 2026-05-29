@@ -1,0 +1,83 @@
+# interscan 配置文件
+target: ""
+output_dir: "./output"
+
+# 代理配置（红队必备）
+proxy:
+  http: ""      # http://127.0.0.1:8080
+  https: ""     # socks5://127.0.0.1:1080
+
+# 外部工具路径（留空自动检测 PATH）
+tools:
+  nmap: ""
+  masscan: ""
+  subfinder: ""
+  amass: ""
+  whatweb: ""
+  dirsearch: ""
+  ffuf: ""
+  gowitness: ""
+  nuclei: ""
+
+# API 密钥（可选，不填则用免费数据源）
+apis:
+  fofa_email: ""
+  fofa_key: ""
+  shodan_key: ""
+  zoomeye_key: ""
+  vt_api_key: ""          # VirusTotal
+  securitytrails_key: ""
+  ipinfo_token: ""        # ipinfo.io (免费 50k/月)
+
+# 性能参数
+performance:
+  async_concurrency: 50   # 异步 HTTP 并发数
+  dns_retry: 3
+  http_timeout: 10
+  http_retry: 3
+  masscan_rate: 3000
+
+# 字典路径（从 fuzzDicts-master 精选集成）
+subdomain_wordlist: "./data/subdomains.txt"           # 16.6万 常用子域名
+subdomain_wordlist_full: "./data/subdomains_full.txt" # 175万 全量子域名
+directory_wordlist: "./data/directories.txt"          # 7000 常用目录
+directory_wordlist_medium: "./data/directories_medium.txt"  # 9638 目录
+directory_wordlist_large: "./data/directories_large.txt"    # 45522 目录
+directory_wordlist_vulns: "./data/directories_vulns.txt"    # 4764 平台专属路径(tomcat/weblogic等)
+api_wordlist: "./data/api_paths.txt"                  # 212 API端点路径
+param_wordlist: "./data/params_all.txt"              # 74331 参数名
+param_wordlist_js: "./data/params_js.txt"            # 5078 JS参数名
+js_file_wordlist: "./data/js_files.txt"              # 149 常见JS文件
+spring_config_wordlist: "./data/spring_config.txt"   # 1712 Spring Boot配置键
+
+# 端口扫描
+port_scan:
+  full_scan: false        # 默认快速模式（Top 3000 端口），--deep 开启全端口
+  udp_scan: true          # UDP top 200
+  rate: 3000
+
+# Agent 开关
+agents:
+  # Phase 1: 资产发现
+  enterprise: true
+  subdomain: true
+  dns_enum: true
+  asn_bgp: true
+  cloud_assets: true
+
+  # Phase 2: 服务探测
+  cdn_ip: true
+  port_scan: true
+  network_space: false    # 需 API key
+
+  # Phase 3: 深度扫描
+  http_probe: true
+  waf_detect: true
+  dir_scan: true
+  cms_finger: true
+  source_leak: true
+  js_api: true
+  crawler: true
+  mobile: true
+  screenshot: false       # 需 gowitness
+  nuclei_scan: true       # nuclei 已安装，自动 CVE 扫描
