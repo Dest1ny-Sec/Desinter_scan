@@ -23,6 +23,8 @@ class DnsEnumCollector(BaseCollector):
         # 获取所有子域名
         domains = self.db.get_asset_values("domain")
         if not domains:
+            domains = self.db.get_asset_values("subdomain")
+        if not domains:
             domains = [self.target]
 
         # 只查主域 + 少量子域（太多了没意义）

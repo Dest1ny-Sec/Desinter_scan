@@ -138,6 +138,8 @@ class CloudAssetCollector(BaseCollector):
         """从已知子域名的 CNAME 记录中发现云服务"""
         c = 0
         domains = self.db.get_asset_values("domain")
+        if not domains:
+            domains = self.db.get_asset_values("subdomain")
         for domain in (domains or [])[:200]:
             cname = resolve_cname(domain)
             if not cname:

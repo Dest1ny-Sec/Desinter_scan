@@ -134,10 +134,11 @@ class PortScanCollector(BaseCollector):
         return ports
 
     def _nmap_scan(self, ip: str, full: bool) -> list:
-        port_arg = "-p-" if full else "--top-ports 3000"
-        self.log(f"nmap {ip} {port_arg}")
+        port_args = ["-p-"] if full else ["--top-ports", "3000"]
+        port_label = "-p-" if full else "--top-ports 3000"
+        self.log(f"nmap {ip} {port_label}")
         out, err, rc = run_cmd_streaming(
-            ["nmap", "-T4", port_arg, "--open", "-oG", "-", ip], timeout=300
+            ["nmap", "-T4", *port_args, "--open", "-oG", "-", ip], timeout=300
         )
         return self._parse_nmap(out)
 
@@ -160,14 +161,23 @@ class PortScanCollector(BaseCollector):
         results = []
         for line in output.splitlines():
             if "Ports:" in line and "/open/" in line:
-                parts = line.split("\t")
-                for p in parts:
-                    if "/open/" in p:
-                        seg = p.split("/")
+                # Extract port list after "Ports: " prefix
+                port_section = line.split("Ports: ", 1)
+                if len(port_section) < 2:
+                    continue
+                # Each port entry is comma+space separated
+                for entry in port_section[1].split(", "):
+                    entry = entry.strip()
+                    if "/open/" not in entry:
+                        continue
+                    seg = entry.split("/")
+                    try:
                         port = int(seg[0])
-                        proto = seg[1] if len(seg) > 1 else "tcp"
-                        svc = seg[4] if len(seg) > 4 else "unknown"
-                        results.append((port, svc, proto))
+                    except (ValueError, IndexError):
+                        continue
+                    proto = seg[1] if len(seg) > 1 else "tcp"
+                    svc = seg[4] if len(seg) > 4 else "unknown"
+                    results.append((port, svc, proto))
         return results
 
     def _socket_scan(self, ip: str) -> list:

@@ -8,6 +8,7 @@ import re
 from urllib.parse import urlparse, parse_qs
 from collections import Counter
 from collectors.base import BaseCollector
+from core.utils import log, extract_root_domain
 
 
 class WaybackHistoryCollector(BaseCollector):
@@ -16,16 +17,25 @@ class WaybackHistoryCollector(BaseCollector):
     def run_impl(self) -> str:
         domains = self.db.get_asset_values("domain")
         if not domains:
+            domains = self.db.get_asset_values("subdomain")
+        if not domains:
             domains = [self.target]
+
+        # Extract root domains to query wayback (e.g. hust.edu.cn from www.hust.edu.cn)
+        roots = set()
+        for d in domains:
+            roots.add(extract_root_domain(d))
+        if not roots:
+            roots = {extract_root_domain(self.target)}
 
         all_urls: set[str] = set()
         new_assets = 0
         param_counter: Counter = Counter()
         path_counter: Counter = Counter()
 
-        for domain in list(domains)[:20]:
-            self.log(f"查询 CDX: *.{domain}")
-            urls = self._query_cdx(domain)
+        for root in list(roots)[:5]:
+            self.log(f"查询 CDX: *.{root}")
+            urls = self._query_cdx(root)
             all_urls.update(urls)
 
             for url in urls:

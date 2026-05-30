@@ -173,6 +173,8 @@ class SourceLeakCollector(BaseCollector):
     def run_impl(self) -> str:
         domains = self.db.get_asset_values("domain")
         if not domains:
+            domains = self.db.get_asset_values("subdomain")
+        if not domains:
             domains = [self.target]
 
         found_total = 0

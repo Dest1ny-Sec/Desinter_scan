@@ -21,6 +21,8 @@ class CdnIpCollector(BaseCollector):
     def run_impl(self) -> str:
         domains = self.db.get_asset_values("domain")
         if not domains:
+            domains = self.db.get_asset_values("subdomain")
+        if not domains:
             domains = [self.target]
 
         ip_to_domains: dict[str, list[str]] = defaultdict(list)

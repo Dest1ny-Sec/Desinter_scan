@@ -6,7 +6,7 @@
 run.py (并行引擎)
   ├─ Phase 1: 6 个 Collector 串行（资产发现，有依赖）
   ├─ Phase 2: 2 个 Collector 串行（服务探测）
-  ├─ Phase 3: 13 个 Collector 全并发（深度扫描）
+  ├─ Phase 3: 14 个 Collector 全并发（深度扫描）
   ├─ Phase 4: 1 个 Collector 可选（screenshot）
   └─ --flat / --agents: 全并发模式，所有 collector 同时跑
          ↓
@@ -101,6 +101,7 @@ python3 -m collectors.nuclei_scan     --target {{TARGET}} --db output/{{TARGET}}
 python3 -m collectors.wayback_history --target {{TARGET}} --db output/{{TARGET}}.db &
 python3 -m collectors.site_metadata   --target {{TARGET}} --db output/{{TARGET}}.db &
 python3 -m collectors.api_probe       --target {{TARGET}} --db output/{{TARGET}}.db &
+python3 -m collectors.legacy_hunter   --target {{TARGET}} --db output/{{TARGET}}.db &
 wait
 ```
 
@@ -173,7 +174,7 @@ python3 -m core.reporter --target {{TARGET}} --db output/{{TARGET}}.db --mode ht
   21-80. ...
 ```
 
-## 22 个 Collector 全列表
+## 23 个 Collector 全列表
 
 ```
 Phase 1 资产发现 (串行):
@@ -196,12 +197,13 @@ Phase 3 深度扫描 (全并发 — 13个):
   ⑬ source_leak       .git/.svn/.env/备份/Swagger/Actuator/Druid
   ⑭ js_api            JS密钥 + API端点 + 字典爆破JS路径
   ⑮ crawler           爬虫
-  ⑯ mobile            移动资产
+  ⑯ mobile            APK下载+解包+硬编码密钥提取 + iOS App探测 + 小程序检测
   ⑰ github_leak       GitHub dork 搜索密钥/配置/内部资产
   ⑱ nuclei_scan       Nuclei CVE扫描 (critical+high)
   ⑲ wayback_history   Wayback Machine 历史URL (隐藏路径/过时API/敏感参数)
   ⑳ site_metadata     robots.txt/sitemap.xml/邮箱/第三方服务/技术头
   ㉑ api_probe         GraphQL内省 + API版本探测 + JS端点验证
+  ㉒ legacy_hunter     过期框架检测 (Struts/Axis/WebLogic) + 死端点备份探测 + EOL版本泄露
 
 Phase 4 增强 (可选):
   ㉒ screenshot       批量截图(gowitness)

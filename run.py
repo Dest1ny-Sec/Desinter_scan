@@ -5,7 +5,7 @@ interscan — 多 Agent 并发信息收集系统
 并行策略：
   Phase 1 (串行, 有依赖): enterprise → subdomain → dns_enum → asn_bgp → cdn_ip → cloud_assets
   Phase 2 (串行): port_scan → network_space
-  Phase 3 (全并发): http_probe, waf_detect, dir_scan, cms_finger, source_leak, js_api, crawler, mobile, github_leak, nuclei_scan, wayback_history, site_metadata, api_probe
+  Phase 3 (全并发): http_probe, waf_detect, dir_scan, cms_finger, source_leak, js_api, crawler, mobile, github_leak, nuclei_scan, wayback_history, site_metadata, api_probe, legacy_hunter
 
 CLI:
   python run.py --target example.com          # 分段扫描
@@ -38,6 +38,7 @@ PHASE_3 = [
     "http_probe", "waf_detect", "dir_scan", "cms_finger",
     "source_leak", "js_api", "crawler", "mobile", "github_leak",
     "nuclei_scan", "wayback_history", "site_metadata", "api_probe",
+    "legacy_hunter",
 ]
 PHASE_4 = ["screenshot"]
 

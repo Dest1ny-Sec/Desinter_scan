@@ -15,6 +15,8 @@ class ScreenshotCollector(BaseCollector):
         if not urls:
             # 从 domain 构建
             domains = self.db.get_asset_values("domain")
+            if not domains:
+                domains = self.db.get_asset_values("subdomain")
             urls = [f"https://{d}" for d in (domains or [self.target])[:50]]
 
         urls = list(set(urls))[:100]  # 最多截图 100 个

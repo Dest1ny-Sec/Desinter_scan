@@ -13,7 +13,7 @@ import os
 import asyncio
 import json
 from collectors.base import BaseCollector
-from core.utils import log, normalize_domain, resolve_a, run_cmd, tool_available
+from core.utils import log, normalize_domain, resolve_a, run_cmd, tool_available, extract_root_domain
 from core.async_http import AsyncHTTP
 
 
@@ -33,45 +33,46 @@ PERMUTATION_RULES = {
 class SubdomainCollector(BaseCollector):
     def run_impl(self) -> str:
         target = normalize_domain(self.target)
+        root = extract_root_domain(target)  # e.g. hust.edu.cn from www.hust.edu.cn
         all_found: set[str] = set()
 
         # ==== 证书透明度 ====
-        all_found |= self._crtsh(target)
-        all_found |= self._certspotter(target)
+        all_found |= self._crtsh(root)
+        all_found |= self._certspotter(root)
 
         # ==== 被动 DNS / 爬虫 ====
-        all_found |= self._alienvault(target)
-        all_found |= self._urlscan(target)
-        all_found |= self._commoncrawl(target)
+        all_found |= self._alienvault(root)
+        all_found |= self._urlscan(root)
+        all_found |= self._commoncrawl(root)
 
         # ==== 威胁情报 ====
-        all_found |= self._riddler(target)
-        all_found |= self._anubis(target)
-        all_found |= self._threatcrowd(target)
-        all_found |= self._hackertarget(target)
+        all_found |= self._riddler(root)
+        all_found |= self._anubis(root)
+        all_found |= self._threatcrowd(root)
+        all_found |= self._hackertarget(root)
 
         # ==== API 数据源 (可选) ====
         if self._cfg("vt_api_key"):
-            all_found |= self._virustotal(target)
+            all_found |= self._virustotal(root)
         if self._cfg("securitytrails_key"):
-            all_found |= self._securitytrails(target)
+            all_found |= self._securitytrails(root)
 
         # ==== 外部工具 ====
         if tool_available("subfinder"):
-            all_found |= self._subfinder(target)
+            all_found |= self._subfinder(root)
 
         # ==== DNS 爆破 ====
-        all_found |= self._dns_brute(target)
+        all_found |= self._dns_brute(root)
 
         # ==== 置换引擎 ====
-        all_found |= self._permutation_engine(target, all_found)
+        all_found |= self._permutation_engine(root, all_found)
 
         # ==== 搜索引擎 ====
-        all_found |= self._bing_search(target)
+        all_found |= self._bing_search(root)
 
-        # 过滤与入库
+        # 过滤与入库：匹配根域下的所有子域 + 原始目标
         valid = {d for d in all_found
-                 if (d.endswith("." + target) or d == target)
+                 if (d.endswith("." + root) or d == root or d == target)
                  and "*" not in d and len(d) < 255}
         new_count = 0
         for sub in sorted(valid):

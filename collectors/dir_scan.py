@@ -38,6 +38,8 @@ class DirScanCollector(BaseCollector):
     def run_impl(self) -> str:
         domains = self.db.get_asset_values("domain")
         if not domains:
+            domains = self.db.get_asset_values("subdomain")
+        if not domains:
             domains = [self.target]
 
         # 先加载 vulns 字典（平台专属路径：tomcat/weblogic 等）

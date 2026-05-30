@@ -22,6 +22,8 @@ class HttpProbeCollector(BaseCollector):
     def run_impl(self) -> str:
         domains = self.db.get_asset_values("domain")
         if not domains:
+            domains = self.db.get_asset_values("subdomain")
+        if not domains:
             domains = [self.target]
 
         # 构建探测 URL 列表（每个域名试 https 和 http）

@@ -62,6 +62,8 @@ class ApiProbeCollector(BaseCollector):
     def run_impl(self) -> str:
         urls = self.db.get_asset_values("url")
         domains = self.db.get_asset_values("domain")
+        if not domains:
+            domains = self.db.get_asset_values("subdomain")
         js_endpoints = self.db.get_asset_values("api_endpoint")
 
         targets: set[str] = set()

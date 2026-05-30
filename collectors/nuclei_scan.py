@@ -22,6 +22,8 @@ class NucleiScanCollector(BaseCollector):
         # 收集目标 URL
         urls = self.db.get_asset_values("url")
         domains = self.db.get_asset_values("domain")
+        if not domains:
+            domains = self.db.get_asset_values("subdomain")
         ips = self.db.get_asset_values("ip")
 
         targets = set()
@@ -60,7 +62,7 @@ class NucleiScanCollector(BaseCollector):
                 "-timeout", "15",
                 "-concurrency", "20",
                 "-silent",
-                "-json",
+                "-j",
                 "-stats-interval", "60",
                 "-no-color",
             ]

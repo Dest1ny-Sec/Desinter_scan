@@ -1,4 +1,4 @@
-# ⚡ interscan v2.0
+# ⚡ interscan v2.0.1
 
 > Multi-agent concurrent reconnaissance & intelligent asset scoring engine
 
@@ -89,10 +89,11 @@ run.py (并行引擎)
   │   enterprise → subdomain → dns_enum → asn_bgp → cdn_ip → cloud_assets
   ├─ Phase 2: 2 个 Collector 串行（服务探测）
   │   port_scan → network_space
-  ├─ Phase 3: 13 个 Collector 全并发（深度扫描）
+  ├─ Phase 3: 14 个 Collector 全并发（深度扫描）
   │   http_probe / waf_detect / dir_scan / cms_finger /
   │   source_leak / js_api / crawler / mobile / github_leak /
-  │   nuclei_scan / wayback_history / site_metadata / api_probe
+  │   nuclei_scan / wayback_history / site_metadata / api_probe /
+  │   legacy_hunter
   └─ Phase 4: 可选（screenshot）
          ↓
   SQLite 数据库（实时写入）
@@ -100,12 +101,12 @@ run.py (并行引擎)
   Claude 读取 → 智能评估 → 输出优先攻击面
 ```
 
-### 22 个 Collector
+### 23 个 Collector
 
 | Phase | Collector | 功能 |
 |-------|-----------|------|
 | 1 | enterprise | 企业产权 WHOIS/ICP 备案 |
-| 1 | subdomain | 14 源子域名 + DNS 爆破 |
+| 1 | subdomain | 14 源子域名 + DNS 爆破（智能根域识别） |
 | 1 | dns_enum | 全 DNS 记录 + AXFR + SPF |
 | 1 | asn_bgp | ASN → IP 段展开 |
 | 1 | cdn_ip | CDN 检测 + IP 反查 + Favicon 哈希 |
@@ -119,12 +120,13 @@ run.py (并行引擎)
 | 3 | source_leak | .git/.svn/.env/备份/Swagger/Actuator/Druid |
 | 3 | js_api | JS 密钥 + API 端点提取 |
 | 3 | crawler | 爬虫 + 隐藏子域/外链 |
-| 3 | mobile | APK 搜索 + 移动端 API |
+| 3 | mobile | ⭐ APK下载+解包+密钥提取 + iOS探测 + 小程序检测 |
 | 3 | github_leak | GitHub dork 搜索密钥/配置 |
 | 3 | nuclei_scan | Nuclei CVE 扫描 |
 | 3 | wayback_history | Wayback Machine 历史 URL |
 | 3 | site_metadata | robots.txt/sitemap/邮箱/第三方服务 |
 | 3 | api_probe | GraphQL 内省 + API 版本探测 |
+| 3 | legacy_hunter | 🆕 过期框架检测 (Struts/Axis/WebLogic) + 死端点复活 + EOL 版本 |
 | 4 | screenshot | gowitness 批量截图 |
 
 ## 📊 实时告警
@@ -208,6 +210,35 @@ python3 run.py --target example.com --deep
 # 跳过 Phase 3（只做资产发现 + 服务探测）
 python3 run.py --target example.com --skip-phase3
 ```
+
+## 📝 Changelog
+
+### v1.0.1 (2026-05-30)
+
+#### 🆕 新增
+- **legacy_hunter** — 老旧服务猎人，系统性检测过期框架（Struts/Axis/WebLogic/JBoss）和死端点
+- **mobile v2** — APK 下载+解包+硬编码密钥提取 + iTunes API iOS App 探测 + 小程序检测
+- 子域爆破字典从通用垃圾词替换为 950 个中文高校高频词
+
+#### 🔧 Bug 修复
+- **subdomain**: `www.hust.edu.cn` 输入时错误枚举 `*.www.hust.edu.cn` → 修复为 `extract_root_domain()` 提取 `hust.edu.cn`
+- **wayback_history**: 同上，查询 `*.www.xxx` 而非 `*.xxx`
+- **port_scan**: nmap `--top-ports 3000` 被当成单个参数传递导致 `unrecognized option` → 拆分为 `["--top-ports", "3000"]`
+- **port_scan**: `_parse_nmap` 解析 grepable 输出崩溃 (`Ports: 80` 被当 int 解析) → 重构解析器
+- **nuclei_scan**: `-json` 标志在 nuclei v3.x 中不存在 → 改为 `-j`
+- **10 个 collector**: 只读 `domain` 类型但子域存的是 `subdomain` → 统一添加 `subdomain` fallback
+  - http_probe, dir_scan, nuclei_scan, source_leak, site_metadata, waf_detect, js_api, api_probe, cms_finger, crawler, mobile, cdn_ip, cloud_assets, dns_enum, screenshot
+
+#### 📊 修复效果
+```
+修复前: 1 个子域, 0 wayback, 0 nuclei
+修复后: 141 个子域, 5000 wayback URL, 201 nuclei 目标, 176 个存活 Web
+```
+
+### v1.0.0 (初始版本)
+- 22 个 Collector 多阶段并发引擎
+- Claude AI 6 维度智能评分
+- SQLite 实时写入 + HTML 报告
 
 ## ⚠️ 免责声明
 
