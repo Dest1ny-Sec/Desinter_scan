@@ -5,7 +5,25 @@
 
 <br/>
 
+<!-- 暗紫底：打字机 + 关键指标 -->
+<div style="background: #0a0118; padding: 32px 40px; border-radius: 0 0 16px 16px; margin: -8px 0 24px 0; text-align: center;">
+  <img src="https://readme-typing-svg.herokuapp.com/?font=Fira+Code&size=24&weight=600&duration=2800&pause=1800&color=00D4AA&center=true&vCenter=true&repeat=true&width=900&height=60&lines=22%20%E4%B8%AA%20collector%20%E5%B9%B6%E5%8F%91%20%E2%9A%A1;6%20%E7%BB%B4%E5%BA%A6%E8%AF%84%E5%88%86%20%F0%9F%8C%AF;Claude%20AI%20%E8%87%AA%E5%8A%A8%E8%B5%8B%E5%80%BC%20%F0%9F%A4%96;%E6%89%93%E5%93%AA%E4%B8%AA%E5%80%BC%E5%BE%97%E6%94%BB%E5%87%BB%E7%9A%84%20%F0%9F%9B%A1%EF%B8%8F" alt="" />
+  <p style="color: #FFB3D9; font-size: 14px; letter-spacing: 3px; font-family: 'Fira Code', monospace; margin: 12px 0 0; font-weight: 300;">
+    <strong style="color: #fff;">22</strong> collectors &nbsp;·&nbsp; <strong style="color: #fff;">6</strong> 维度评分 &nbsp;·&nbsp; <strong style="color: #fff;">3</strong> 阶段流水线 &nbsp;·&nbsp; <strong style="color: #fff;">N/A</strong> 启动方式
+  </p>
 </div>
+
+</div>
+
+## 🛠️ stacks
+
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=python,claude,regex,docker,linux,git,nmap,sublime" alt="stacks" />
+</div>
+
+<br/>
+
+<sub>多 Agent 并发 · Nuclei / Nmap / httpx 协同 · Claude 智能评分</sub>
 
 # ⚡ interscan v2.0.1
 
