@@ -55,6 +55,17 @@
 
 <sub>多 Agent 并发 · Nuclei / Nmap / httpx 协同 · Claude 智能评分</sub>
 
+
+> ⚠️ **仅供授权测试使用 · 未授权扫描可能违反法律法规 · 请确保所有目标已获得明确授权**
+
+---
+
+## 它不是 nmap 套壳，而是一个 **Claude 智能评分的多 Agent 侦察系统**
+
+- **22 个** collector 并发扫（subfinder / nuclei / httpx / nmap / gau / waybackurls / assetfinder）
+- Claude 按 **6 维度**（业务敏感度 / 攻击面 / 历史漏洞 / 暴露度 / 资产价值 / 攻击复杂度）智能评分
+- 按**攻击优先级**排序输出 — Critical → High → Medium，告诉你"打哪"
+
 # ⚡ interscan v2.0.1
 
 > Multi-agent concurrent reconnaissance & intelligent asset scoring engine
