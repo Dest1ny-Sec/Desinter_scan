@@ -1,27 +1,44 @@
 <div align="center">
 
-<div style="background: #0B0E14; padding: 56px 64px 40px 64px; border-radius: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif; color: #F5F1E8;">
+<table style="background: #0B0E14; padding: 48px 56px; border-radius: 8px; color: #F5F1E8; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif; width: 100%; border-collapse: separate; border-spacing: 0;">
+<tr>
+<td style="width: 60%; vertical-align: top; padding-right: 24px;">
 
-<h1 style="font-size: 64px; font-weight: 800; color: #F5F1E8; margin: 0 0 16px 0; letter-spacing: 0.5px;">Desinter_scan</h1>
+<h1 style="font-size: 60px; font-weight: 800; color: #F5F1E8; margin: 0 0 12px 0; letter-spacing: 0.5px; line-height: 1.1;">Desinter_scan</h1>
 
 <p style="font-size: 22px; color: #C9C5BC; margin: 0 0 4px 0; font-weight: 600;">AI 自动化信息收集一揽子</p>
-<p style="font-size: 16px; color: #8A93A6; margin: 0 0 28px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">Multi-agent concurrent recon & scoring engine</p>
+<p style="font-size: 16px; color: #8A93A6; margin: 0 0 8px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">22 collectors · 6 维度评分 · 多 Agent 并发</p>
+<p style="font-size: 14px; color: #5C6370; margin: 0 0 24px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">Multi-agent concurrent recon engine</p>
 
-<p style="font-size: 20px; margin: 0 0 24px 0; line-height: 1.6;"><span style="color:#8A93A6; font-weight:400; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">给域名</span>&nbsp;&nbsp;<span style="color:#5C6370; font-weight:400; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">→</span>&nbsp;&nbsp;<span style="color:#8A93A6; font-weight:400; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">多 Agent 并发</span>&nbsp;&nbsp;<span style="color:#5C6370; font-weight:400; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">→</span>&nbsp;&nbsp;<span style="color:#00FF41; font-weight:700; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">Claude 评分</span>&nbsp;&nbsp;<span style="color:#5C6370; font-weight:400; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">→</span>&nbsp;&nbsp;<span style="color:#8A93A6; font-weight:400; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">出优先级</span></p>
+<p style="font-size: 20px; margin: 0 0 20px 0; line-height: 1.5;"><span style="color:#8A93A6; font-weight:400; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">给域名</span>&nbsp;&nbsp;<span style="color:#5C6370; font-weight:400; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">→</span>&nbsp;&nbsp;<span style="color:#8A93A6; font-weight:400; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">多 Agent</span>&nbsp;&nbsp;<span style="color:#5C6370; font-weight:400; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">→</span>&nbsp;&nbsp;<span style="color:#00FF41; font-weight:700; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">Claude 评分</span>&nbsp;&nbsp;<span style="color:#5C6370; font-weight:400; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">→</span>&nbsp;&nbsp;<span style="color:#8A93A6; font-weight:400; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">出优先级</span></p>
 
 <p style="font-size: 16px; color: #8A93A6; margin: 0 0 28px 0; line-height: 1.7;">22 个 collector 并发扫，Claude 按 6 维度评分，按攻击优先级排序。</p>
 
-<p style="font-size: 14px; color: #5C6370; margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.5px;">
-<strong style="color:#00FF41;">22</strong> collectors &nbsp;·&nbsp; <strong style="color:#00FF41;">6</strong> 维度评分 &nbsp;·&nbsp; <strong style="color:#00FF41;">3</strong> 阶段流水线
-</p>
+<p style="font-size: 13px; color: #5C6370; margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.3px;">Python · Claude · Nuclei / Nmap / httpx</p>
+<p style="font-size: 13px; color: #5C6370; margin: 6px 0 0 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.3px;">22 collectors · 6 维度 · 3 阶段流水线</p>
 
-<p style="font-size: 13px; color: #5C6370; margin: 8px 0 0 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">Python · Claude · 22 collectors / Nuclei / Nmap</p>
+</td>
+<td style="width: 40%; vertical-align: top;">
 
+<div style="background: #10141D; border: 1.5px solid #3A4150; border-radius: 10px; padding: 14px 18px 18px 18px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.5;">
+
+<div style="display: flex; align-items: center; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid #1A2130; margin-bottom: 12px;">
+<span style="width: 9px; height: 9px; border-radius: 50%; background: #5C6370;"></span>
+<span style="width: 9px; height: 9px; border-radius: 50%; background: #5C6370;"></span>
+<span style="width: 9px; height: 9px; border-radius: 50%; background: #00FF41;"></span>
+<span style="color: #5C6370; font-size: 12px; margin-left: 10px;">interscan · recon</span>
 </div>
+
+<div style="color:#F5F1E8; font-weight:400;">$ interscan example.com</div><div style="color:#8A93A6; font-weight:400;">[+] 启动 22 个 collector ...</div><div style="color:#8A93A6; font-weight:400;">[subdomain]  找到 47 个</div><div style="color:#8A93A6; font-weight:400;">[nuclei]     命中 3 个 CVE</div><div style="color:#8A93A6; font-weight:400;">[fingerprint] 识别 12 个技术</div><div style="color:#8A93A6; font-weight:400;">[claude]     6 维度评分中 ...</div><div style="color:#00FF41; font-weight:700;">[Critical]  47 子域 + 3 CVE</div><div style="color:#8A93A6; font-weight:400;">[High]      12 资产</div><div style="color:#8A93A6; font-weight:400;">[Medium]    31 资产</div><div style="color:#F5F1E8; font-weight:400;">$ ▮</div>
+</div>
+
+</td>
+</tr>
+</table>
 
 <br/>
 
-## stacks
+
 
 <div align="center">
   <img src="https://skillicons.dev/icons?i=python,claude,regex,docker,linux,git,nmap,sublime" alt="stacks" />
