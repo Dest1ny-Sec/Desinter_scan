@@ -1,21 +1,34 @@
 <div align="center">
 
-<!-- Banner: 终端配色（黑→深绿→荧光绿→黄绿） + transparent（轻透感） -->
-<img width="100%" src="https://capsule-render.vercel.app/api?type=transparent&color=0:0d1117,30:003B00,70:00FF41,100:ADFF2F&height=240&section=header&text=Desinter_scan&fontSize=72&fontColor=ffffff&fontAlignY=40&desc=AI%20%E8%87%AA%E5%8A%A8%E5%8C%96%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86%E4%B8%80%E6%8E%8C%E6%A2%AD&descSize=18&descColor=00FF41&animation=blinking" />
+<div style="background: #0B0E14; padding: 56px 64px 40px 64px; border-radius: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif; color: #F5F1E8;">
+
+<h1 style="font-size: 64px; font-weight: 800; color: #F5F1E8; margin: 0 0 16px 0; letter-spacing: 0.5px;">Desinter_scan</h1>
+
+<p style="font-size: 22px; color: #C9C5BC; margin: 0 0 4px 0; font-weight: 600;">AI 自动化信息收集一揽子</p>
+<p style="font-size: 16px; color: #8A93A6; margin: 0 0 28px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">Multi-agent concurrent recon & scoring engine</p>
+
+<p style="font-size: 20px; margin: 0 0 24px 0; line-height: 1.6;"><span style="color:#8A93A6; font-weight:400; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">给域名</span>&nbsp;&nbsp;<span style="color:#5C6370; font-weight:400; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">→</span>&nbsp;&nbsp;<span style="color:#8A93A6; font-weight:400; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">多 Agent 并发</span>&nbsp;&nbsp;<span style="color:#5C6370; font-weight:400; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">→</span>&nbsp;&nbsp;<span style="color:#00FF41; font-weight:700; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">Claude 评分</span>&nbsp;&nbsp;<span style="color:#5C6370; font-weight:400; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">→</span>&nbsp;&nbsp;<span style="color:#8A93A6; font-weight:400; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">出优先级</span></p>
+
+<p style="font-size: 16px; color: #8A93A6; margin: 0 0 28px 0; line-height: 1.7;">22 个 collector 并发扫，Claude 按 6 维度评分，按攻击优先级排序。</p>
+
+<p style="font-size: 14px; color: #5C6370; margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.5px;">
+<strong style="color:#00FF41;">22</strong> collectors &nbsp;·&nbsp; <strong style="color:#00FF41;">6</strong> 维度评分 &nbsp;·&nbsp; <strong style="color:#00FF41;">3</strong> 阶段流水线
+</p>
+
+<p style="font-size: 13px; color: #5C6370; margin: 8px 0 0 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">Python · Claude · 22 collectors / Nuclei / Nmap</p>
+
+</div>
 
 <br/>
 
-<!-- 暗绿底：打字机 + 关键指标 -->
-<div style="background: #0d1117; padding: 32px 40px; border-radius: 0 0 16px 16px; margin: -8px 0 24px 0; text-align: center;">
-  <img src="https://readme-typing-svg.herokuapp.com/?font=Fira+Code&size=24&weight=600&duration=2800&pause=1800&color=00FF41&center=true&vCenter=true&repeat=true&width=900&height=60&lines=22%20%E4%B8%AA%20collector%20%E5%B9%B6%E5%8F%91;6%20%E7%BB%B4%E5%BA%A6%E8%AF%84%E5%88%86;Claude%20AI%20%E8%87%AA%E5%8A%A8%E8%B5%8B%E5%80%BC;%E6%89%93%E5%93%AA%E4%B8%AA%E5%80%BC%E5%BE%97%E6%94%BB%E5%87%BB%E7%9A%84" alt="" />
-  <p style="color: #ADFF2F; font-size: 14px; letter-spacing: 3px; font-family: 'Fira Code', monospace; margin: 12px 0 0; font-weight: 300;">
-    <strong style="color: #fff;">22</strong> collectors &nbsp;·&nbsp; <strong style="color: #fff;">6</strong> 维度评分 &nbsp;·&nbsp; <strong style="color: #fff;">3</strong> 阶段流水线 &nbsp;·&nbsp; <strong style="color: #fff;">N/A</strong> 启动方式
-  </p>
+## stacks
+
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=python,claude,regex,docker,linux,git,nmap,sublime" alt="stacks" />
 </div>
 
-</div>
 
-## 🛠️ stacks
+
 
 <div align="center">
   <img src="https://skillicons.dev/icons?i=python,claude,regex,docker,linux,git,nmap,sublime" alt="stacks" />
