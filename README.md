@@ -1,3 +1,12 @@
+<div align="center">
+
+<!-- Banner -->
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0a0118,30:3A0CA3,70:7B2CBF,100:FF006E&height=240&section=header&text=Desinter_scan&fontSize=72&fontColor=ffffff&fontAlignY=40&desc=AI%20%E8%87%AA%E5%8A%A8%E5%8C%96%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86%E4%B8%80%E6%8E%8C%E6%A2%AD&descSize=18&descColor=00D4AA&animation=twinkling" />
+
+<br/>
+
+</div>
+
 # ⚡ interscan v2.0.1
 
 > Multi-agent concurrent reconnaissance & intelligent asset scoring engine
@@ -5,10 +14,16 @@
 **inter_scan** 是一个多 Agent 并发信息收集系统，将资产发现、服务探测、深度扫描三阶段流水线化，扫描完成后由 Claude AI 自动进行多维度价值评估，输出按攻击优先级排序的资产列表。
 
 <p align="center">
-  <img src="https://img.shields.io/badge/python-3.10+-blue" alt="Python">
-  <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
-  <img src="https://img.shields.io/badge/platform-macOS%20|%20Linux-lightgrey" alt="Platform">
+  <a href="https://github.com/Dest1ny-Sec/Desinter_scan/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Dest1ny-Sec/Desinter_scan?style=flat-square&color=7B2CBF&labelColor=0d1117" alt="License" /></a>
+  <a href="https://github.com/Dest1ny-Sec/Desinter_scan/stargazers"><img src="https://img.shields.io/github/stars/Dest1ny-Sec/Desinter_scan?style=flat-square&color=FF006E&labelColor=0d1117" alt="Stars" /></a>
+  <a href="https://github.com/Dest1ny-Sec/Desinter_scan/actions"><img src="https://img.shields.io/github/actions/workflow/status/Dest1ny-Sec/Desinter_scan/ci.yml?style=flat-square&color=00D4AA&labelColor=0d1117&label=CI" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white&labelColor=0d1117" alt="Python" />
+  <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey?style=flat-square&labelColor=0d1117" alt="Platform" />
 </p>
+
+<br/>
+
+---
 
 ## 🎯 设计理念
 
